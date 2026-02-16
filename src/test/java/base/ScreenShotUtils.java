@@ -1,0 +1,25 @@
+package base;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class ScreenShotUtils extends BaseTest{
+
+    public static void takeScreenShotForFailTest(){
+        File srcFile =((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        String timeStamp = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
+        String filePath = System.getProperty("user.dir")+"/src/main/resources/screenshot/failTest_" + timeStamp +".png";
+        try {
+            Files.copy(srcFile.toPath(),new File(filePath).toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+}
